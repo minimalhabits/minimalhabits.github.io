@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jellup: Offline Balloon Game, No Wifi · Minimal Habits</title>
+<meta name="description" content="Jellup is a free one-thumb balloon game for iPhone that plays offline. Hold to puff up, let go to shrink, and fall through 112 caves without popping.">
+<meta property="og:title" content="Jellup: the offline balloon game">
+<meta property="og:description" content="Hold to puff up. Let go to shrink. Don't pop. A free one-thumb balloon game for iPhone that plays offline.">
+<meta property="og:image" content="https://minimalhabits.github.io/assets/jellup-gameplay.jpg">
+<meta property="og:url" content="https://minimalhabits.github.io/jellup.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F1EC">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://minimalhabits.github.io/jellup.html">
+<meta name="apple-itunes-app" content="app-id=6832552735, app-clip-bundle-id=com.jellup.game.clip, app-clip-display=card">
+<link rel="icon" href="assets/studio-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/studio-icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["MobileApplication", "VideoGame"],
+  "name": "Jellup",
+  "alternateName": "Jellup: Don't Pop the Balloon",
+  "description": "A one-thumb balloon game that plays offline. Hold to puff up, let go to shrink, and fall through 112 caves without popping.",
+  "url": "https://minimalhabits.github.io/jellup.html",
+  "image": "https://minimalhabits.github.io/assets/jellup-icon.png",
+  "screenshot": [
+    "https://minimalhabits.github.io/assets/jellup-shot-01.jpg",
+    "https://minimalhabits.github.io/assets/jellup-shot-03.jpg",
+    "https://minimalhabits.github.io/assets/jellup-shot-05.jpg"
+  ],
+  "operatingSystem": "iOS",
+  "applicationCategory": "GameApplication",
+  "genre": ["Casual", "Arcade"],
+  "gamePlatform": "iPhone",
+  "playMode": "SinglePlayer",
+  "inLanguage": ["en", "es", "pt", "fr", "de", "ar"],
+  "installUrl": "https://apps.apple.com/app/id6832552735",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "category": "free" },
+  "trailer": { "@type": "VideoObject", "name": "Jellup trailer", "embedUrl": "https://www.youtube.com/embed/JfYEEAeWV4E", "thumbnailUrl": "https://minimalhabits.github.io/assets/jellup-gameplay.jpg" },
+  "publisher": { "@type": "Organization", "name": "Minimal Habits", "url": "https://minimalhabits.github.io/" },
+  "author": { "@type": "Organization", "name": "Minimal Habits", "url": "https://minimalhabits.github.io/" }
+}
+</script>
+<style>
+:root{
+  --bg:#F3F1EC; --ink:#16181D; --ink2:#5F5B54; --line:rgba(22,24,29,.1); --dot:#FF6A3D; --dot-text:#C2410C;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --glass:linear-gradient(160deg,rgba(255,255,255,.46),rgba(255,255,255,.16) 55%,rgba(255,255,255,.3));
+  --glass-edge:rgba(255,255,255,.6);
+  --glass-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.4),inset 1px 0 1px rgba(255,255,255,.35),inset -1px 0 1px rgba(255,255,255,.35),0 20px 44px -20px rgba(22,24,29,.32),0 2px 8px -3px rgba(22,24,29,.1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
+a{color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+.bgwash{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60vmax 60vmax at 8% 4%,rgba(255,178,140,.55),rgba(255,178,140,0) 70%),
+  radial-gradient(60vmax 60vmax at 96% 30%,rgba(190,178,252,.5),rgba(190,178,252,0) 70%),
+  radial-gradient(64vmax 64vmax at 40% 108%,rgba(166,208,248,.52),rgba(166,208,248,0) 70%)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.9) brightness(1.06);backdrop-filter:blur(18px) saturate(1.9) brightness(1.06);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow)}
+.stop{display:inline-block;width:.2em;height:.2em;margin-left:.05em;border-radius:50%;background:var(--dot)}
+.nw{white-space:nowrap}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+a:focus-visible{outline:2px solid var(--dot-text);outline-offset:3px}
+
+/* header, the same four tabs on every page */
+header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;width:min(1080px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.brand svg{width:38px;height:27px;flex:none}
+nav{display:flex;align-items:center;gap:4px}
+nav a{font-weight:500;font-size:14.5px;text-decoration:none;color:var(--ink2);padding:8px 12px;border-radius:999px;white-space:nowrap;transition:color .2s ease,background-color .2s ease}
+nav a[aria-current=page]:not(.pill){color:var(--ink);background:rgba(255,255,255,.7)}
+@media (hover:hover) and (pointer:fine){ nav a:hover{color:var(--ink);background:rgba(255,255,255,.55)} }
+nav .pill{color:#fff;background:var(--ink);padding:9px 18px;margin-left:6px}
+@media (hover:hover) and (pointer:fine){ nav .pill:hover{color:#fff;background:#2a2d35} }
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:600;font-size:16px;line-height:1;padding:15px 24px;border-radius:999px;background:var(--ink);color:#fff;border:0;cursor:pointer;transition:transform .16s var(--ease-out),background-color .2s ease}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:rgba(255,255,255,.72);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(22,24,29,.08)}
+@media (hover:hover) and (pointer:fine){ .btn:hover{background:#2a2d35} .btn.alt:hover{background:#fff} }
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center;padding-top:136px}
+.hero .app{display:flex;align-items:center;gap:16px;margin-top:18px}
+.hero .app img{width:76px;height:76px;border-radius:18px;box-shadow:0 10px 26px -10px rgba(80,30,160,.45)}
+.hero .app b{display:block;font-size:20px;letter-spacing:-.02em}
+.hero .app span{display:block;color:var(--ink2);font-size:15px}
+.hero h1{font-size:clamp(42px,6vw,80px);line-height:1;letter-spacing:-.055em;font-weight:800;margin-top:22px}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);margin-top:20px;max-width:32em}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.when{font-weight:600;font-size:15px;color:var(--ink2);margin-top:14px}
+.when b{color:var(--ink)}
+.play video{display:block;width:100%;max-width:320px;margin:0 auto;aspect-ratio:9/16;border-radius:32px;object-fit:cover;background:#7B3BFF;box-shadow:0 30px 60px -30px rgba(60,20,120,.6)}
+
+/* sections */
+section{padding-top:110px}
+.head{max-width:720px}
+.head h2{font-size:clamp(34px,4.8vw,60px);line-height:1.03;letter-spacing:-.05em;font-weight:800;margin-top:12px}
+.head p{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:36px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{border-radius:28px;padding:24px 22px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;margin-bottom:16px}
+.steps h3{font-size:19px;letter-spacing:-.03em;font-weight:720}
+.steps p{color:var(--ink2);margin-top:6px;font-size:15.5px}
+.caves{border-radius:36px;padding:clamp(28px,4vw,48px);margin-top:36px}
+.caves ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.caves li{padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(22,24,29,.06);font-weight:600;font-size:15px}
+.caves p{color:var(--ink2);margin-top:22px;max-width:44em}
+.shots{display:flex;gap:16px;justify-content:center;margin-top:40px}
+.shots img{width:31%;max-width:250px;height:auto;border-radius:22px;box-shadow:0 24px 50px -26px rgba(22,24,29,.5)}
+.shots img:nth-child(2){transform:translateY(26px)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:36px}
+.faq div{border-radius:28px;padding:26px 26px}
+.faq h3{font-size:20px;letter-spacing:-.03em;font-weight:720}
+.faq p{color:var(--ink2);margin-top:8px}
+.faq a{font-weight:600}
+.idea{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;border-radius:32px;padding:26px 30px}
+.idea h3{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.04em;font-weight:760}
+.idea p{color:var(--ink2);margin-top:4px}
+
+footer{max-width:1240px;margin:90px auto 0;padding:22px 18px 40px;border-top:1px solid var(--line);color:var(--ink2);font-size:14.5px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{font-weight:600}
+
+@media (max-width:900px){ .steps{grid-template-columns:1fr 1fr} }
+@media (max-width:860px){ header{padding-left:14px} }
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:112px}
+  .hero .app{justify-content:center;text-align:left}
+  .hero .lead{margin-left:auto;margin-right:auto}
+  .row{justify-content:center}
+  .faq{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  header{top:10px;width:calc(100% - 20px)}
+  .brand svg{width:32px;height:23px}
+  section{padding-top:84px}
+  .steps{grid-template-columns:1fr}
+  .shots{gap:8px}
+  .shots img{border-radius:14px}
+  .idea{padding:22px}
+}
+@media (max-width:560px){
+  .brand span{display:none}
+  nav{gap:2px}
+  nav a{padding:8px 9px;font-size:14px}
+  nav .pill{padding:9px 14px;margin-left:2px}
+}
+</style>
+</head>
+<body>
+<div class="bgwash" aria-hidden="true"></div>
+
+<header class="glass">
+  <a class="brand" href="./" aria-label="Minimal Habits, home">
+    <svg viewBox="80 136 350 250" aria-hidden="true"><g transform="translate(6 -16)">
+      <path d="M115.4 344.9V244.3a47.2 47.2 0 0 1 94.4 0V344.9M209.8 244.3a47.2 47.2 0 0 1 94.4 0V344.9" fill="none" stroke="currentColor" stroke-width="58.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="385.2" cy="336" r="33.8" fill="#FF6A3D"/>
+    </g></svg>
+    <span>minimal habits</span>
+  </a>
+  <nav>
+    <a href="./">Home</a>
+    <a href="apps.html">Apps</a>
+    <a href="games.html" aria-current="page">Games</a>
+    <a class="pill" href="work.html">Work with us</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Our first game · Out now on iPhone</p>
+      <div class="app">
+        <img src="assets/jellup-icon.png" alt="Jellup app icon: a pink jelly balloon" width="76" height="76">
+        <div><b>Jellup</b><span>Free · iPhone · Plays offline</span></div>
+      </div>
+      <h1>Jellup: the offline balloon <span class="nw">game<span class="stop"></span></span></h1>
+      <p class="lead">Jellup is a one-thumb balloon game from Minimal Habits, free on the App Store for iPhone. Hold anywhere to puff your balloon up, let go to shrink it, and fall through 112 caves without popping. It plays offline, so you can play it with no wifi on a flight, the bus or anywhere else.</p>
+      <div class="row">
+        <a class="btn" href="https://apps.apple.com/app/id6832552735">Get it on the App Store</a>
+        <a class="btn alt" href="https://www.youtube.com/watch?v=JfYEEAeWV4E">Watch the trailer</a>
+      </div>
+      <p class="when"><b>Free on the App Store.</b> Google Play: coming soon.</p>
+    </div>
+    <div class="play"><video src="media/video/jellup-gameplay.mp4" poster="assets/jellup-gameplay.jpg" autoplay muted loop playsinline aria-label="Jellup gameplay: a balloon falling through a purple cave, puffing up and shrinking past spikes"></video></div>
+  </div>
+
+  <section aria-labelledby="how">
+    <div class="head">
+      <p class="eyebrow">How to play</p>
+      <h2 id="how">One thumb. Don’t <span class="nw">pop<span class="stop"></span></span></h2>
+      <p>Jellup has one control: hold or let go. That’s enough to keep you saying “one more go”.</p>
+    </div>
+    <ol class="steps">
+      <li class="glass"><h3>Hold to puff up</h3><p>Hold anywhere on the screen and your balloon grows big and slow, and floats.</p></li>
+      <li class="glass"><h3>Let go to shrink</h3><p>Let go and it shrinks small and fast, and drops.</p></li>
+      <li class="glass"><h3>Squeeze through</h3><p>Shrink to slip through cracks, and stay clear of spikes, jaws and spinning traps.</p></li>
+      <li class="glass"><h3>One more go</h3><p>The cave falls in behind you. Pop, and you start a new run with one tap.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="caves">
+    <div class="head">
+      <p class="eyebrow">112 caves</p>
+      <h2 id="caves">How deep can you <span class="nw">go<span class="stop"></span></span></h2>
+      <p>Jellup has 112 caves to fall through. Every kind of cave has its own traps and its own music.</p>
+    </div>
+    <div class="caves glass">
+      <ul>
+        <li>Stone</li><li>Ember</li><li>Flood</li><li>Goo</li><li>Frost</li><li>Fungus</li><li>Gale</li><li>Thorns</li><li>Clockwork</li><li>Sand</li><li>The Dark</li><li>The Abyss</li><li>World’s End</li>
+      </ul>
+      <p>Your balloon is a real soft-body simulation: it squashes against rock, squeezes through gaps and wobbles when it lands, so every near miss feels close. Chase your best score and depth, catch bubbles for combos, and unlock balloons and trails as you dive deeper. Paid items only change the look.</p>
+    </div>
+    <div class="shots">
+      <img src="assets/jellup-shot-01.jpg" alt="Jellup screenshot: hold to puff up, let go to shrink, don't pop" width="420" height="912" loading="lazy">
+      <img src="assets/jellup-shot-03.jpg" alt="Jellup screenshot: near misses and big combos between spiked walls" width="420" height="912" loading="lazy">
+      <img src="assets/jellup-shot-05.jpg" alt="Jellup screenshot: the balloon squeezing through a narrow crack" width="420" height="912" loading="lazy">
+    </div>
+  </section>
+
+  <section aria-labelledby="faq">
+    <div class="head">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq">Good to <span class="nw">know<span class="stop"></span></span></h2>
+    </div>
+    <div class="faq">
+      <div class="glass"><h3>Does Jellup need wifi?</h3><p>No. You can play Jellup offline, with no wifi or mobile data. Ads, purchases and Game Center leaderboards need a connection.</p></div>
+      <div class="glass"><h3>Is Jellup free?</h3><p>Yes. Jellup is free to play with ads. You can remove the ads with one purchase in the shop.</p></div>
+      <div class="glass"><h3>Is Jellup on Android?</h3><p>Jellup is on the App Store for iPhone now. Google Play is coming soon.</p></div>
+      <div class="glass"><h3>Which languages does Jellup speak?</h3><p>English, Spanish, Portuguese, French, German and Arabic.</p></div>
+      <div class="glass"><h3>Who makes Jellup?</h3><p>Minimal Habits, a small independent studio that makes apps and games. Questions or ideas: <a href="mailto:hello.minimalhabits@gmail.com">hello.minimalhabits@gmail.com</a>.</p></div>
+      <div class="glass"><h3>Where are the privacy policy and terms?</h3><p>Read the <a href="jellup-privacy.html">Jellup privacy policy</a> and the <a href="jellup-terms.html">terms of use</a>.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="idea glass">
+      <div><h3>Have a game idea?</h3><p>We make games for others too, from the first sketch to the store.</p></div>
+      <a class="btn" href="work.html">Work with us</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© 2026 Minimal Habits · Page updated 16 December 2026</div>
+  <div>
+    <a href="./">Home</a> ·
+    <a href="games.html">Games</a> ·
+    <a href="apps.html">Apps</a> ·
+    <a href="work.html">Work with us</a> ·
+    <a href="brand/">Brand book</a> ·
+    <a href="mailto:hello.minimalhabits@gmail.com">hello.minimalhabits@gmail.com</a>
+  </div>
+</footer>
+</body>
+</html>
