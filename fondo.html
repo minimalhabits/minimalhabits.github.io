@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fondo · Private budget planner · Minimal Habits</title>
-<meta name="description" content="Fondo is a private budget planner for iPhone and Android: plan every paycheck, track bills and subscriptions, fund savings goals and see your debt-free date. No account, no bank login, no ads.">
+<title>Fondo: Private Budget Planner, No Bank Login · Minimal Habits</title>
+<meta name="description" content="Fondo is a private budget planner app for iPhone and Android: plan every paycheck, get bill reminders, track investments and see what is safe to spend today. No account, no bank login, no ads.">
 <meta property="og:title" content="Fondo · Private budget planner">
 <meta property="og:description" content="Plan every paycheck, track bills and subscriptions, and see your debt-free date. No account, no bank login, no ads.">
 <meta property="og:image" content="https://minimalhabits.github.io/assets/fondo-home.png">
@@ -14,6 +14,23 @@
 <meta name="theme-color" content="#EEF1FB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#090B18" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://minimalhabits.github.io/fondo.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Fondo",
+  "alternateName": "Fondo: Budget Planner & Money",
+  "description": "A private budget planner: plan every paycheck, get bill reminders, set savings goals, plan debt payoff and track investments. No account, no bank login, no ads.",
+  "url": "https://minimalhabits.github.io/fondo.html",
+  "image": "https://minimalhabits.github.io/assets/fondo-icon.png",
+  "operatingSystem": "iOS, Android",
+  "applicationCategory": "FinanceApplication",
+  "inLanguage": ["en", "es", "ar", "pt-BR", "de", "fr"],
+  "installUrl": ["https://apps.apple.com/app/id6811070728", "https://play.google.com/store/apps/details?id=com.fondo.app"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "category": "free" },
+  "publisher": { "@type": "Organization", "name": "Minimal Habits", "url": "https://minimalhabits.github.io/" }
+}
+</script>
 <link rel="icon" href="assets/fondo-icon.png">
 <style>
 :root{
@@ -82,7 +99,8 @@ footer a{font-weight:600}
       <span>minimal habits</span>
     </a>
     <nav>
-      <a href="https://common-report-52e.notion.site/Fondo-Privacy-Policy-3d6d1a9ccc8280b991caf64ec0d14e5e">Privacy</a>
+      <a href="https://common-report-52e.notion.site/Fondo-Support-3d8d1a9ccc8280cea76ae982cc1afcea">Support</a>
+      <a href="#privacy">Privacy</a>
       <a href="mailto:hello.minimalhabits@gmail.com">Contact</a>
     </nav>
   </header>
@@ -93,13 +111,13 @@ footer a{font-weight:600}
         <img src="assets/fondo-icon.png" alt="Fondo app icon" width="64" height="64">
         <div><b>Fondo</b><span>Budget Planner</span></div>
       </div>
-      <h1>Private budgeting that stays on your phone.</h1>
-      <p class="lead">Plan every paycheck, keep track of bills and subscriptions, and see your debt-free date. No account, no bank login, no ads.</p>
+      <h1>The private budget planner that stays on your phone.</h1>
+      <p class="lead">Fondo is a budget planner app for iPhone and Android. Plan every paycheck, get a reminder before each bill, and always see what is left and what is safe to spend today. No account, no bank login, no ads.</p>
       <div class="get">
         <a class="btn" href="https://apps.apple.com/app/id6811070728">Download on the App Store</a>
         <a class="btn" href="https://play.google.com/store/apps/details?id=com.fondo.app">Get it on Google Play</a>
       </div>
-      <div class="note">Free to download. In English, Spanish, Arabic, Portuguese, German and French (the last three on iPhone now, Android next).</div>
+      <div class="note">Free to download. In English, Spanish, Arabic, Portuguese (Brazil), German and French. Investments, Ask Fondo and Google Drive sync come to Android with Fondo 1.2.1.</div>
     </div>
     <div class="shots">
       <img src="assets/fondo-home.png" alt="Fondo home screen showing what is left to spend this month" width="420" height="911">
@@ -115,7 +133,9 @@ footer a{font-weight:600}
     <div class="card"><h3>Savings goals</h3><p>Set money aside every cycle and split it across your goals by priority. Watch your savings total grow.</p></div>
     <div class="card"><h3>A plan for debt</h3><p>Track cards and loans, choose snowball or avalanche, and always know what to pay next. Pro adds the month you'll be debt-free.</p></div>
     <div class="card"><h3>Look ahead <span class="pro">PRO</span></h3><p>Test a raise or a new bill in the what-if planner before you commit, and follow your balance day by day in the cashflow calendar.</p></div>
-    <div class="card"><h3>Private by design</h3><p>Your budget is stored on your device. No account, no bank login, no ads, no analytics. Lock the app with Face ID and keep a backup file you own.</p></div>
+    <div class="card"><h3>Can I afford it? <span class="pro">NEW</span></h3><p>Ask Fondo a plain question, like "Can I afford it?" or "Where does my money go?", and get an answer from your own figures, on your phone. Three answers are free; Pro answers as many as you like.</p></div>
+    <div class="card"><h3>Investments <span class="pro">NEW</span></h3><p>Track funds, stocks, gold and anything else you hold, with the prices you type in, next to your budget. Three holdings are free. Fondo tracks; it never gives investment advice.</p></div>
+    <div class="card"><h3>Private by design</h3><p>Your budget stays on your phone unless you turn on encrypted backup or sync. No account, no bank login, no ads. Lock the app with Face ID or your fingerprint and keep a backup file you own.</p></div>
   </section>
 
   <h2>A closer look</h2>
@@ -128,17 +148,30 @@ footer a{font-weight:600}
   <h2>Free and Pro</h2>
   <section class="plans">
     <h3>The budget is free.</h3>
-    <p>Planning this month, logging what you spend, safe to spend today, the month-end review, the loan calculator, the app lock and full backups are free with no limits, and need no account. The free plan also includes 1 savings goal, 1 debt you owe, reminders for 1 bill, this month and last month of history, the 52-week and no-spend savings challenges, and Fondo Wrapped to watch.</p>
-    <p>Fondo Pro is an optional subscription with a free trial: US$9.99 a month or US$83.88 a year (prices vary by country). It removes those limits, lets you plan months ahead and keeps your full history. It adds the what-if planner, cashflow calendar and debt-free forecast; trip budgets, shopping lists with a price tracker, the subscription radar, a free-trial tracker and search; the spending report, spending alerts, insights across your full history, the Smart Assistant and shareable recaps; rollover lines, a net worth tracker, the mortgage and financial freedom calculators, other currencies, CSV export and encrypted backups; every savings challenge; widgets and "Left today" on your Lock Screen; accent themes and app icons. On iPhone, Pro also auto-logs Apple Pay, scans receipts and gives private on-device insights. Cancel anytime.</p>
-    <p>This is Fondo 1.1.0, on the App Store now. Google Play gets it next; until then Android runs 1.0.1, in English, Spanish and Arabic, with the earlier free plan (2 savings goals, 2 debts you owe, reminders for 3 bills, 3 months of history and planning one month ahead).</p>
+    <p>The monthly budget, spend logging, safe to spend today, the month-end review, the 52-week and no-spend savings challenges, the app lock and full backups are free with no limits, and need no account. The free plan also includes 1 savings goal, 1 debt you owe, a reminder for 1 bill, 3 investments, 3 answers from Ask Fondo, and this month and last month of history.</p>
+    <p>Fondo Pro is an optional subscription with a 7-day free trial: US$9.99 a month or US$49.99 a year (prices vary by country). It removes those limits and lets you plan months ahead. It adds the what-if planner, cashflow calendar and debt-free forecast; trip budgets, shopping lists with a price tracker, the subscription radar with a cancel guide, and search; spending reports, alerts and insights; a net worth tracker and calculators; automatic encrypted backups; the dividend calendar and a monthly investing plan; widgets and "Left today"; accent themes and app icons. On iPhone, Pro adds iCloud sync and private on-device insights; on Android, Google Drive sync. Cancel anytime.</p>
+  </section>
+
+  <h2>Questions</h2>
+  <section class="plans">
+    <h3>Does Fondo need my bank login?</h3>
+    <p>No. You never connect a bank or create an account. You add your income and what you owe yourself, and your budget stays on your phone unless you turn on encrypted backup or sync.</p>
+    <h3>Is Fondo free?</h3>
+    <p>Yes. The budget is free with no ads. Fondo Pro is optional.</p>
+    <h3>Does Fondo give financial advice?</h3>
+    <p>No. Fondo shows your own figures and tracks what you enter. It doesn't give financial or investment advice.</p>
+    <h3>Delete your data</h3>
+    <p>See <a href="fondo-delete-data.html">how to delete your Fondo data</a>.</p>
   </section>
 
   <footer>
-    <div>© 2026 Minimal Habits</div>
+    <div>© 2026 Minimal Habits · Page updated 17 December 2026</div>
     <div>
       <a href="brand/">Brand book</a> ·
       <a href="work.html">Work with us</a> ·
-      <a href="https://common-report-52e.notion.site/Fondo-Privacy-Policy-3d6d1a9ccc8280b991caf64ec0d14e5e">Privacy Policy</a> ·
+      <span id="privacy">Privacy: <a href="https://common-report-52e.notion.site/Fondo-Privacy-Policy-3d6d1a9ccc8280b991caf64ec0d14e5e">iPhone</a> · <a href="https://common-report-52e.notion.site/Fondo-Privacy-Policy-3d6d1a9ccc8280f6bfeece3bf896db7a">Android</a></span> ·
+      <a href="https://common-report-52e.notion.site/Fondo-Support-3d8d1a9ccc8280cea76ae982cc1afcea">Support</a> ·
+      <a href="fondo-delete-data.html">Delete your data</a> ·
       <a href="mailto:hello.minimalhabits@gmail.com">hello.minimalhabits@gmail.com</a>
     </div>
   </footer>
