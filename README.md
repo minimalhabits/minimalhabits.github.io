@@ -18,7 +18,8 @@ site's web address, the App Store and Google Play links to it, and the App Clip 
 | `fondo.html`, `fondo-delete-data.html` | Fondo, and how to delete Fondo data |
 | `cactara.html`, `privacy-policy.html` | Cactara and its privacy policy |
 | `jellup.html`, `jellup-privacy.html`, `jellup-terms.html` | Jellup, its privacy policy and terms |
-| `play/` | Short link for Jellup (the App Clip link) |
+| `get/jellup.html` | One link for both stores, `/get/jellup`: opens the App Store on iPhone and iPad, Google Play on Android, and shows both on a computer |
+| `play/` | Short link for Jellup (the App Clip link); Android goes on to Google Play |
 | `brand/` | Brand guidelines |
 
 ## Files that must stay where they are

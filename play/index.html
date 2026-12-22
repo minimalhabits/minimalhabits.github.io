@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play Jellup · Minimal Habits</title>
-<meta name="description" content="Jellup: hold to puff up, let go to shrink, don't pop. Free on the App Store.">
+<meta name="description" content="Jellup: hold to puff up, let go to shrink, don't pop. Free on the App Store and Google Play.">
 <meta name="apple-itunes-app" content="app-id=6832552735, app-clip-bundle-id=com.jellup.game.clip, app-clip-display=card">
 <meta name="theme-color" content="#5B2BFF">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://minimalhabits.github.io/jellup.html">
 <link rel="icon" href="/assets/studio-icon.svg" type="image/svg+xml">
+<script>
+// Android goes straight to Google Play. An iPhone stays here, so its App Clip card can open.
+if (/android/i.test(navigator.userAgent)) location.replace('https://play.google.com/store/apps/details?id=com.jellup.game');
+</script>
 <meta http-equiv="refresh" content="4; url=/jellup.html">
 <style>
 :root{--bg:#5B2BFF;--ink:#fff;--y:#FFD23F}
@@ -30,9 +34,9 @@ p{margin:14px 0 0}
   <img class="icon" src="/assets/jellup-icon.png" alt="Jellup app icon" width="112" height="112">
   <img class="title" src="/assets/jellup-title.png" alt="Jellup" width="360" height="120">
   <p>Hold to puff up. Let go to shrink.<br>Don’t pop.</p>
-  <a class="btn" href="https://apps.apple.com/app/id6832552735">Get it now</a>
-  <p class="free">Free on the App Store</p>
-  <p class="small">Google Play: coming soon. Taking you to <a href="/jellup.html">the Jellup page</a>…</p>
+  <a class="btn" href="/get/jellup">Get it now</a>
+  <p class="free">Free on the App Store and Google Play</p>
+  <p class="small">Taking you to <a href="/jellup.html">the Jellup page</a>…</p>
 </main>
 </body>
 </html>
